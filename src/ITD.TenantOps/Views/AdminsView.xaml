@@ -1,0 +1,68 @@
+<UserControl x:Class="ITD.TenantOps.Views.AdminsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:ITD.TenantOps.Infrastructure"
+             xmlns:vm="clr-namespace:ITD.TenantOps.ViewModels"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:AdminsViewModel}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <WrapPanel Grid.Row="0" Margin="20,4,20,0">
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE9D5;" Content="{l:T Cmd_CheckAll}" Command="{Binding CheckAllCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE72C;" Content="{l:T Cmd_CheckOne}" Command="{Binding CheckOneCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE7EF;" Content="{l:T Cmd_SetupAdmin}" Command="{Binding SetupCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE8A7;" Content="{l:T Cmd_OpenAccept}" Command="{Binding OpenAcceptCommand}" />
+        </WrapPanel>
+        <StackPanel Grid.Row="1" Margin="24,8,24,8">
+            <Border Style="{StaticResource InfoBar}">
+                <TextBlock TextWrapping="Wrap" Text="{l:T Admins_Explain}" />
+            </Border>
+            <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0" Text="{Binding OperatorText}" />
+            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0" Text="{Binding Status}" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+        </StackPanel>
+        <ProgressBar Grid.Row="2" IsIndeterminate="True" Height="2" Margin="24,0" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+        <Border Grid.Row="3" Style="{StaticResource Card}" Margin="24,4,24,16">
+            <DataGrid Style="{StaticResource AdminGrid}" Margin="8" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="{l:T Col_Tenant}" Width="*" SortMemberPath="Name">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse Width="8" Height="8" Fill="{Binding Color, Converter={StaticResource HexBrush}}" />
+                                    <TextBlock Margin="8,0,0,0" Text="{Binding Name}" />
+                                    <TextBlock Margin="8,0,0,0" Style="{StaticResource Hint}" VerticalAlignment="Center" Text="{l:T Tenants_Home}"
+                                               Visibility="{Binding IsHome, Converter={StaticResource BoolToVis}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="{l:T Col_Org}" Binding="{Binding Org}" Width="*" />
+                    <DataGridTextColumn Header="{l:T Col_Account}" Binding="{Binding Account}" Width="2*" />
+                    <DataGridTextColumn Header="{l:T Col_Type}" Binding="{Binding UserType}" Width="Auto" MinWidth="104" />
+                    <DataGridTextColumn Header="{l:T Col_Roles}" Binding="{Binding Roles}" Width="2*" />
+                    <DataGridTemplateColumn Header="{l:T Col_Status}" Width="2*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock x:Name="S" Text="{Binding State}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding State}" />
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Ok}" Value="True">
+                                        <Setter TargetName="S" Property="Foreground" Value="{StaticResource Success}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Ok}" Value="False">
+                                        <Setter TargetName="S" Property="Foreground" Value="{StaticResource Danger}" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

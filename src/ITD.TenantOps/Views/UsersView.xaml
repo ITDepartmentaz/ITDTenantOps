@@ -1,0 +1,263 @@
+<UserControl x:Class="ITD.TenantOps.Views.UsersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:ITD.TenantOps.Infrastructure"
+             xmlns:vm="clr-namespace:ITD.TenantOps.ViewModels"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:UsersViewModel}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- command bar -->
+        <WrapPanel Grid.Row="0" Margin="20,4,20,0">
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE895;" Content="{l:T Cmd_LoadAll}" Command="{Binding LoadAllCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE72C;" Content="{l:T Cmd_Refresh}" Command="{Binding ReloadCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE8FA;" Content="{l:T Cmd_NewUser}" Command="{Binding NewUserCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE896;" Content="{l:T Cmd_Export}" Command="{Binding ExportCommand}" />
+            <Border Width="16" />
+            <Button Style="{StaticResource CommandButton}" Tag="{Binding BlockGlyph}" Content="{Binding BlockText}" Command="{Binding ToggleBlockCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE8BB;" Content="{l:T Cmd_RevokeSessions}" Command="{Binding RevokeSessionsCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE8D7;" Content="{l:T Cmd_ResetPassword}" Command="{Binding ResetPasswordCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xEA18;" Content="{l:T Cmd_ResetMfa}" Command="{Binding ResetMfaCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xEB95;" Content="{l:T Cmd_Licenses}" Command="{Binding LicensesCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE902;" Content="{l:T Cmd_AddToGroups}" Command="{Binding AddToGroupsCommand}" />
+            <Button Style="{StaticResource DangerCommandButton}" Tag="&#xE8F8;" Content="{l:T Cmd_Offboard}" Command="{Binding OffboardCommand}" />
+        </WrapPanel>
+
+        <!-- filters -->
+        <WrapPanel Grid.Row="1" Margin="24,8,24,8">
+            <WrapPanel.Resources>
+                <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                    <Setter Property="Margin" Value="0,0,8,4" />
+                    <Setter Property="Height" Value="32" />
+                    <Setter Property="DisplayMemberPath" Value="Text" />
+                </Style>
+                <Style TargetType="TextBlock" x:Key="FilterLabel" BasedOn="{StaticResource FieldLabel}" />
+            </WrapPanel.Resources>
+            <StackPanel>
+                <TextBlock Style="{StaticResource FilterLabel}" Text="{l:T Filter_Tenant}" />
+                <ComboBox Width="180" ItemsSource="{Binding TenantOptions}" SelectedItem="{Binding SelectedTenant}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource FilterLabel}" Text="{l:T Filter_Search}" />
+                <TextBox Width="240" Height="32" Margin="0,0,8,4" VerticalContentAlignment="Center"
+                         Text="{Binding Query, UpdateSourceTrigger=PropertyChanged, Delay=200}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource FilterLabel}" Text="{l:T Filter_Type}" />
+                <ComboBox Width="130" ItemsSource="{Binding TypeOptions}" SelectedItem="{Binding SelectedType}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource FilterLabel}" Text="{l:T Filter_SignIn}" />
+                <ComboBox Width="150" ItemsSource="{Binding SignInOptions}" SelectedItem="{Binding SelectedSignIn}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource FilterLabel}" Text="{l:T Filter_License}" />
+                <ComboBox Width="200" ItemsSource="{Binding LicenseOptions}" SelectedItem="{Binding SelectedLicense}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource FilterLabel}" Text="{l:T Filter_Domain}" />
+                <ComboBox Width="170" ItemsSource="{Binding DomainOptions}" SelectedItem="{Binding SelectedDomain}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource FilterLabel}" Text="{l:T Filter_Department}" />
+                <ComboBox Width="170" ItemsSource="{Binding DepartmentOptions}" SelectedItem="{Binding SelectedDepartment}" />
+            </StackPanel>
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE894;" Content="{l:T Cmd_ClearFilters}" Command="{Binding ClearFiltersCommand}"
+                    VerticalAlignment="Bottom" Margin="0,0,0,4" />
+        </WrapPanel>
+
+        <ProgressBar Grid.Row="2" IsIndeterminate="True" Height="2" Margin="24,0"
+                     Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+
+        <Grid Grid.Row="4" Margin="24,4,24,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Margin="16,10" Style="{StaticResource Hint}" Text="{Binding CountText}" />
+                    <DataGrid Grid.Row="1" Style="{StaticResource AdminGrid}" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}"
+                              Margin="8,0,8,8">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="{l:T Col_Name}" Width="2*" SortMemberPath="DisplayName">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Border Width="28" Height="28" CornerRadius="14" Background="{Binding DisplayName, Converter={StaticResource NameBrush}}">
+                                                <TextBlock Style="{StaticResource AvatarText}" FontSize="11" Text="{Binding DisplayName, Converter={StaticResource Initials}}" />
+                                            </Border>
+                                            <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="{l:T Col_Upn}" Binding="{Binding Upn}" Width="2*" />
+                            <DataGridTemplateColumn Header="{l:T Col_Tenant}" Width="*" SortMemberPath="TenantName">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="8" Height="8" Fill="{Binding TenantColor, Converter={StaticResource HexBrush}}" />
+                                            <TextBlock Margin="8,0,0,0" Text="{Binding TenantName}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="{l:T Col_Type}" Binding="{Binding TypeText}" Width="Auto" MinWidth="104" />
+                            <DataGridTemplateColumn Header="{l:T Col_SignIn}" Width="Auto" SortMemberPath="Enabled">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="State" Text="{Binding StateText}" VerticalAlignment="Center" />
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Enabled}" Value="False">
+                                                <Setter TargetName="State" Property="Foreground" Value="{StaticResource Danger}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="{l:T Col_Licenses}" Binding="{Binding Licenses}" Width="2*" />
+                            <DataGridTextColumn Header="{l:T Col_Department}" Binding="{Binding Department}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="420"
+                                Visibility="{Binding HasData, Converter={StaticResource BoolToVisInv}}">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE716;" FontSize="40" HorizontalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                        <TextBlock Style="{StaticResource SectionTitle}" HorizontalAlignment="Center" Margin="0,12,0,4" Text="{l:T Users_EmptyTitle}" />
+                        <TextBlock Style="{StaticResource Hint}" TextAlignment="Center" Text="{l:T Users_EmptyText}" />
+                        <Button Style="{StaticResource PrimaryButton}" Margin="0,16,0,0" HorizontalAlignment="Center"
+                                Content="{l:T Cmd_LoadAll}" Command="{Binding LoadAllCommand}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- details panel -->
+            <Border Grid.Column="1" Width="360" Margin="16,0,0,0" Style="{StaticResource Card}"
+                    Visibility="{Binding HasSelection, Converter={StaticResource BoolToVis}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20" DataContext="{Binding Selected}">
+                        <Border Width="64" Height="64" CornerRadius="32" HorizontalAlignment="Left"
+                                Background="{Binding DisplayName, Converter={StaticResource NameBrush}}">
+                            <TextBlock Style="{StaticResource AvatarText}" FontSize="22" Text="{Binding DisplayName, Converter={StaticResource Initials}}" />
+                        </Border>
+                        <TextBlock Margin="0,12,0,0" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding DisplayName}" />
+                        <TextBlock Style="{StaticResource Hint}" FontSize="13" Text="{Binding Upn}" />
+                        <WrapPanel Margin="0,8,0,16">
+                            <Border Style="{StaticResource Chip}" Margin="0,0,6,4">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="8" Height="8" Fill="{Binding TenantColor, Converter={StaticResource HexBrush}}" VerticalAlignment="Center" />
+                                    <TextBlock Margin="6,0,0,0" FontSize="12" Text="{Binding TenantName}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Chip}" Margin="0,0,6,4">
+                                <TextBlock FontSize="12" Text="{Binding TypeText}" />
+                            </Border>
+                            <Border Margin="0,0,6,4">
+                                <Border.Style>
+                                    <Style TargetType="Border" BasedOn="{StaticResource Chip}">
+                                        <Setter Property="Background" Value="{StaticResource SuccessSoft}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Enabled}" Value="False">
+                                                <Setter Property="Background" Value="{StaticResource DangerSoft}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock FontSize="12" Text="{Binding StateText}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource Success}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Enabled}" Value="False">
+                                                    <Setter Property="Foreground" Value="{StaticResource Danger}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource Chip}" Margin="0,0,6,4" Background="{StaticResource AccentSoft}"
+                                    Visibility="{Binding IsSelf, Converter={StaticResource BoolToVis}}">
+                                <TextBlock FontSize="12" Text="{l:T User_ThisIsYou}" Foreground="{StaticResource Accent}" />
+                            </Border>
+                        </WrapPanel>
+
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T Col_Mail}" />
+                        <TextBlock Style="{StaticResource FieldValue}" Text="{Binding Email}" />
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T Col_JobTitle}" />
+                        <TextBlock Style="{StaticResource FieldValue}" Text="{Binding JobTitle}" />
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T Col_Department}" />
+                        <TextBlock Style="{StaticResource FieldValue}" Text="{Binding Department}" />
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T Col_Licenses}" />
+                        <TextBlock Style="{StaticResource FieldValue}" Text="{Binding Licenses}" />
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T Col_Created}" />
+                        <TextBlock Style="{StaticResource FieldValue}" Text="{Binding Created}" />
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T Col_UsageLocation}" />
+                        <TextBlock Style="{StaticResource FieldValue}" Text="{Binding UsageLocation}" />
+
+                        <!-- details loaded from Graph -->
+                        <StackPanel DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                            <ProgressBar IsIndeterminate="True" Height="2" Margin="0,4,0,8"
+                                         Visibility="{Binding DetailsLoading, Converter={StaticResource BoolToVis}}" />
+                            <TextBlock Style="{StaticResource Hint}" Foreground="{StaticResource Danger}" Text="{Binding DetailsError}"
+                                       Visibility="{Binding DetailsError, Converter={StaticResource BoolToVis}}" />
+                            <StackPanel Visibility="{Binding Details, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T Details_Mfa}" />
+                                <TextBlock Margin="0" FontWeight="SemiBold" x:Name="MfaState">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource FieldValue}">
+                                            <Setter Property="Text" Value="{l:T Details_MfaYes}" />
+                                            <Setter Property="Foreground" Value="{StaticResource Success}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Details.HasMfa}" Value="False">
+                                                    <Setter Property="Text" Value="{l:T Details_MfaNo}" />
+                                                    <Setter Property="Foreground" Value="{StaticResource Danger}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <ItemsControl ItemsSource="{Binding MfaLines}" Margin="0,0,0,12">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" FontSize="13" TextWrapping="Wrap" Margin="0,2" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T Details_Roles}" />
+                                <ItemsControl ItemsSource="{Binding Details.Roles}" Margin="0,0,0,12">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" FontSize="13" TextWrapping="Wrap" Margin="0,2" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T Details_Groups}" />
+                                <ItemsControl ItemsSource="{Binding Details.Groups}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" FontSize="13" TextWrapping="Wrap" Margin="0,2" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

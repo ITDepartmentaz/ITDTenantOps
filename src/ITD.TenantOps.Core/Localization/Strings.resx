@@ -1,0 +1,1893 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Access_Applied" xml:space="preserve">
+    <value>Changes applied.</value>
+  </data>
+  <data name="Access_Checked" xml:space="preserve">
+    <value>{0} folders selected</value>
+  </data>
+  <data name="Access_Connecting" xml:space="preserve">
+    <value>Connecting to SharePoint…</value>
+  </data>
+  <data name="Access_Folders" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="Access_NotAllManaged" xml:space="preserve">
+    <value>Some folders aren't closed. Close them first so access can be managed through groups.</value>
+  </data>
+  <data name="Access_NotConfiguredText" xml:space="preserve">
+    <value>No SharePoint site or document library is set up. Set them up in Settings, then come back to this page.</value>
+  </data>
+  <data name="Access_NotConfiguredTitle" xml:space="preserve">
+    <value>SharePoint isn't set up</value>
+  </data>
+  <data name="Access_NothingToDo" xml:space="preserve">
+    <value>No changes are needed.</value>
+  </data>
+  <data name="Access_SelectFolder" xml:space="preserve">
+    <value>Select a folder to see who has access.</value>
+  </data>
+  <data name="Access_StateClosed" xml:space="preserve">
+    <value>This folder is closed. Access is granted through the {0} groups.</value>
+  </data>
+  <data name="Access_StateCustom" xml:space="preserve">
+    <value>This folder has unique permissions that aren't managed by this app. Close the folder to manage access here.</value>
+  </data>
+  <data name="Access_StateInherits" xml:space="preserve">
+    <value>This folder inherits permissions from "{0}".</value>
+  </data>
+  <data name="Access_StateOpen" xml:space="preserve">
+    <value>This folder inherits permissions from the site. All site members can see it.</value>
+  </data>
+  <data name="Access_Subtitle" xml:space="preserve">
+    <value>SharePoint site isn't set up</value>
+  </data>
+  <data name="Admins_AcceptNext" xml:space="preserve">
+    <value>To accept the invitation, open this link while signed in with your own account:</value>
+  </data>
+  <data name="Admins_CannotSignIn" xml:space="preserve">
+    <value>Can't sign in: {0}</value>
+  </data>
+  <data name="Admins_Checking" xml:space="preserve">
+    <value>Checking access…</value>
+  </data>
+  <data name="Admins_CheckingTenant" xml:space="preserve">
+    <value>Checking {0}…</value>
+  </data>
+  <data name="Admins_Explain" xml:space="preserve">
+    <value>The app manages every tenant with a single operator account, which must be a guest with the Global Administrator role in each partner tenant. Set up access asks a tenant's own admin to sign in once, invites the operator as a guest (no email is sent) and assigns the role.</value>
+  </data>
+  <data name="Admins_GuestName" xml:space="preserve">
+    <value>Guest display name</value>
+  </data>
+  <data name="Admins_GuestNameDefault" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Admins_NoGlobalAdmin" xml:space="preserve">
+    <value>Not a Global Administrator</value>
+  </data>
+  <data name="Admins_NoRole" xml:space="preserve">
+    <value>No roles</value>
+  </data>
+  <data name="Admins_NotChecked" xml:space="preserve">
+    <value>Not checked</value>
+  </data>
+  <data name="Admins_Ok" xml:space="preserve">
+    <value>Global Administrator</value>
+  </data>
+  <data name="Admins_Operator" xml:space="preserve">
+    <value>Operator: {0}</value>
+  </data>
+  <data name="Admins_SettingUp" xml:space="preserve">
+    <value>Setting up access to {0}…</value>
+  </data>
+  <data name="Admins_SetupDone" xml:space="preserve">
+    <value>Set up</value>
+  </data>
+  <data name="Admins_SetupInfo" xml:space="preserve">
+    <value>{1} will be added to {0} as a guest with the Global Administrator role.</value>
+  </data>
+  <data name="Admins_SetupResult" xml:space="preserve">
+    <value>Access to {0} is set up. Signed in as {1}.</value>
+  </data>
+  <data name="Admins_SetupTitle" xml:space="preserve">
+    <value>Set up access to {0}</value>
+  </data>
+  <data name="Admins_SetupWarning" xml:space="preserve">
+    <value>In the sign-in window, sign in as an admin of this tenant, not with your own account. That sign-in is removed from the app afterwards.</value>
+  </data>
+  <data name="Admins_StepInvite" xml:space="preserve">
+    <value>Invite {0} as a guest (no email is sent)</value>
+  </data>
+  <data name="Admins_StepRole" xml:space="preserve">
+    <value>Assign the Global Administrator role</value>
+  </data>
+  <data name="Admins_StepSignIn" xml:space="preserve">
+    <value>Tenant admin signs in through the browser</value>
+  </data>
+  <data name="Admins_Subtitle" xml:space="preserve">
+    <value>Operator access to each tenant</value>
+  </data>
+  <data name="AlwaysRead_NotFound" xml:space="preserve">
+    <value>No users found for "{0}".</value>
+  </data>
+  <data name="AlwaysRead_PickHint" xml:space="preserve">
+    <value>Select the users who get Read access to every folder the app closes.</value>
+  </data>
+  <data name="AlwaysRead_Search" xml:space="preserve">
+    <value>Name or email</value>
+  </data>
+  <data name="AlwaysRead_SearchHint" xml:space="preserve">
+    <value>At least two characters. Searches the home tenant.</value>
+  </data>
+  <data name="AppReg_Consent" xml:space="preserve">
+    <value>Granting admin consent…</value>
+  </data>
+  <data name="AppReg_Creating" xml:space="preserve">
+    <value>Creating the app registration…</value>
+  </data>
+  <data name="AppReg_CreatingSp" xml:space="preserve">
+    <value>Creating the service principal…</value>
+  </data>
+  <data name="AppReg_Done" xml:space="preserve">
+    <value>The app registration was created. Application (client) ID: {0}</value>
+  </data>
+  <data name="AppReg_Failed" xml:space="preserve">
+    <value>Couldn't create the app registration.</value>
+  </data>
+  <data name="AppReg_Line1" xml:space="preserve">
+    <value>A multitenant app registration named ITD TenantOps in your home tenant.</value>
+  </data>
+  <data name="AppReg_Line2" xml:space="preserve">
+    <value>Delegated Microsoft Graph permissions and the SharePoint permission AllSites.FullControl.</value>
+  </data>
+  <data name="AppReg_Line3" xml:space="preserve">
+    <value>Admin consent for the whole organization in the home tenant. Partner tenants consent the first time a Global Administrator signs in to them.</value>
+  </data>
+  <data name="AppReg_ReadingPermissions" xml:space="preserve">
+    <value>Reading Microsoft Graph and SharePoint permissions…</value>
+  </data>
+  <data name="AppReg_Replication" xml:space="preserve">
+    <value>A new app registration can take a few minutes to reach all services. If sign-in fails, try again shortly.</value>
+  </data>
+  <data name="AppReg_SigningIn" xml:space="preserve">
+    <value>Signing in to the home tenant…</value>
+  </data>
+  <data name="AppReg_Warning" xml:space="preserve">
+    <value>Sign in as a Global Administrator of your home tenant. Sign-in uses the Microsoft Graph Command Line Tools client.</value>
+  </data>
+  <data name="Auth_BrowserError" xml:space="preserve">
+    <value>Sign-in failed. Details:</value>
+  </data>
+  <data name="Auth_BrowserSuccess" xml:space="preserve">
+    <value>You're signed in. Close this tab and return to the app.</value>
+  </data>
+  <data name="Auth_NotInitialized" xml:space="preserve">
+    <value>Sign-in isn't set up. Enter the application (client) ID in Settings.</value>
+  </data>
+  <data name="Auth_Timeout" xml:space="preserve">
+    <value>Sign-in timed out. Try again.</value>
+  </data>
+  <data name="Auth_WrongTenant" xml:space="preserve">
+    <value>You signed in to a different tenant ({0}). Sign in with an account that has access to the selected tenant.</value>
+  </data>
+  <data name="Btn_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Btn_Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Btn_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Btn_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Btn_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Btn_Copied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="Btn_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Btn_Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="Btn_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Btn_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Btn_Finish" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="Btn_Invite" xml:space="preserve">
+    <value>Invite</value>
+  </data>
+  <data name="Btn_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Btn_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Btn_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Btn_Run" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="Btn_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Btn_Select" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="Btn_Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="ClientKind_Created" xml:space="preserve">
+    <value>App registration created by this app</value>
+  </data>
+  <data name="ClientKind_Existing" xml:space="preserve">
+    <value>Existing app registration</value>
+  </data>
+  <data name="ClientKind_GraphCli" xml:space="preserve">
+    <value>Microsoft Graph Command Line Tools</value>
+  </data>
+  <data name="Close_AlreadyUnique" xml:space="preserve">
+    <value>These folders already have unique permissions:</value>
+  </data>
+  <data name="Close_AlwaysRead" xml:space="preserve">
+    <value>Granting Read to {0}…</value>
+  </data>
+  <data name="Close_AlwaysReadFailed" xml:space="preserve">
+    <value>The folders are closed, but some users from the Always read list couldn't be given access:</value>
+  </data>
+  <data name="Close_AlwaysReadNote" xml:space="preserve">
+    <value>
+
+These users get Read access automatically: {0}.</value>
+  </data>
+  <data name="Close_Automatic" xml:space="preserve">
+    <value>automatic</value>
+  </data>
+  <data name="Close_BreakingInheritance" xml:space="preserve">
+    <value>Breaking permission inheritance…</value>
+  </data>
+  <data name="Close_Confirm" xml:space="preserve">
+    <value>For each folder, the app creates a group for every access level and breaks permission inheritance. People who have access only through the site lose access to the folder.</value>
+  </data>
+  <data name="Close_CopiedFromParent" xml:space="preserve">
+    <value>copied from parent folder</value>
+  </data>
+  <data name="Close_CopyNo" xml:space="preserve">
+    <value>Don't copy</value>
+  </data>
+  <data name="Close_CopyQuestion" xml:space="preserve">
+    <value>These folders will be closed:
+{0}
+
+The parent folder is already closed: {1}. Copy its people with the same access levels?</value>
+  </data>
+  <data name="Close_CopyYes" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Close_CreatingGroup" xml:space="preserve">
+    <value>Creating group {0}…</value>
+  </data>
+  <data name="Close_Done" xml:space="preserve">
+    <value>{0} of {1} folders closed.</value>
+  </data>
+  <data name="Close_ErrKey" xml:space="preserve">
+    <value>The key can contain only letters A–Z and digits.</value>
+  </data>
+  <data name="Close_Granting" xml:space="preserve">
+    <value>Assigning permission level "{0}" to {1}…</value>
+  </data>
+  <data name="Close_KeyHint" xml:space="preserve">
+    <value>Letters A–Z and digits only, for example Finance.</value>
+  </data>
+  <data name="Close_KeyLabel" xml:space="preserve">
+    <value>Key for "{0}". Groups will be named {1}-key-level.</value>
+  </data>
+  <data name="Close_TimeNote" xml:space="preserve">
+    <value>New groups take a while to appear in SharePoint, so this can take several minutes.</value>
+  </data>
+  <data name="Close_WaitingSharePoint" xml:space="preserve">
+    <value>Waiting for SharePoint to see {0} (attempt {1})…</value>
+  </data>
+  <data name="Cmd_AddAlwaysRead" xml:space="preserve">
+    <value>Add users</value>
+  </data>
+  <data name="Cmd_AddMembers" xml:space="preserve">
+    <value>Add members</value>
+  </data>
+  <data name="Cmd_AddOwners" xml:space="preserve">
+    <value>Add owners</value>
+  </data>
+  <data name="Cmd_AddPartner" xml:space="preserve">
+    <value>Add company</value>
+  </data>
+  <data name="Cmd_AddTenant" xml:space="preserve">
+    <value>Add tenant</value>
+  </data>
+  <data name="Cmd_AddToGroups" xml:space="preserve">
+    <value>Add to groups</value>
+  </data>
+  <data name="Cmd_Block" xml:space="preserve">
+    <value>Block sign-in</value>
+  </data>
+  <data name="Cmd_Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Cmd_ChangeLevel" xml:space="preserve">
+    <value>Change level</value>
+  </data>
+  <data name="Cmd_CheckAll" xml:space="preserve">
+    <value>Check all</value>
+  </data>
+  <data name="Cmd_CheckOne" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Cmd_CheckSubfolders" xml:space="preserve">
+    <value>Select subfolders</value>
+  </data>
+  <data name="Cmd_ClearFilters" xml:space="preserve">
+    <value>Clear filters</value>
+  </data>
+  <data name="Cmd_Close" xml:space="preserve">
+    <value>Close folder</value>
+  </data>
+  <data name="Cmd_Connect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="Cmd_Consent" xml:space="preserve">
+    <value>Admin consent</value>
+  </data>
+  <data name="Cmd_CreateEntryGroup" xml:space="preserve">
+    <value>Create entry group</value>
+  </data>
+  <data name="Cmd_CreateNoDelete" xml:space="preserve">
+    <value>Create "Edit without delete" level</value>
+  </data>
+  <data name="Cmd_CreateRegistration" xml:space="preserve">
+    <value>Create app registration</value>
+  </data>
+  <data name="Cmd_DeleteGroup" xml:space="preserve">
+    <value>Delete group</value>
+  </data>
+  <data name="Cmd_Discard" xml:space="preserve">
+    <value>Discard changes</value>
+  </data>
+  <data name="Cmd_EditPartner" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Cmd_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Cmd_Grant" xml:space="preserve">
+    <value>Grant access</value>
+  </data>
+  <data name="Cmd_Licenses" xml:space="preserve">
+    <value>Manage licenses</value>
+  </data>
+  <data name="Cmd_LoadAll" xml:space="preserve">
+    <value>Load all</value>
+  </data>
+  <data name="Cmd_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Cmd_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Cmd_NewGroup" xml:space="preserve">
+    <value>Add a group</value>
+  </data>
+  <data name="Cmd_NewUser" xml:space="preserve">
+    <value>Add a user</value>
+  </data>
+  <data name="Cmd_Offboard" xml:space="preserve">
+    <value>Offboard</value>
+  </data>
+  <data name="Cmd_OpenAccept" xml:space="preserve">
+    <value>Open invitation</value>
+  </data>
+  <data name="Cmd_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Cmd_OpenHtml" xml:space="preserve">
+    <value>Open HTML</value>
+  </data>
+  <data name="Cmd_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Cmd_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Cmd_RemoveMember" xml:space="preserve">
+    <value>Remove member</value>
+  </data>
+  <data name="Cmd_RemoveOwner" xml:space="preserve">
+    <value>Remove owner</value>
+  </data>
+  <data name="Cmd_RemovePartner" xml:space="preserve">
+    <value>Remove company</value>
+  </data>
+  <data name="Cmd_RemoveTenant" xml:space="preserve">
+    <value>Remove tenant</value>
+  </data>
+  <data name="Cmd_Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Cmd_ResetMfa" xml:space="preserve">
+    <value>Reset MFA</value>
+  </data>
+  <data name="Cmd_ResetPassword" xml:space="preserve">
+    <value>Reset password</value>
+  </data>
+  <data name="Cmd_Revoke" xml:space="preserve">
+    <value>Remove access</value>
+  </data>
+  <data name="Cmd_RevokeSessions" xml:space="preserve">
+    <value>Revoke sessions</value>
+  </data>
+  <data name="Cmd_RunReport" xml:space="preserve">
+    <value>Run report</value>
+  </data>
+  <data name="Cmd_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Cmd_SetupAdmin" xml:space="preserve">
+    <value>Set up access</value>
+  </data>
+  <data name="Cmd_SignIn" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Cmd_SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Cmd_TestTenant" xml:space="preserve">
+    <value>Test connection</value>
+  </data>
+  <data name="Cmd_Unblock" xml:space="preserve">
+    <value>Unblock sign-in</value>
+  </data>
+  <data name="Cmd_UncheckAll" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="Cmd_UserAccess" xml:space="preserve">
+    <value>User access</value>
+  </data>
+  <data name="Col_Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Col_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Col_Activity" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Col_Company" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="Col_Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Col_Department" xml:space="preserve">
+    <value>Department</value>
+  </data>
+  <data name="Col_Detail" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Col_Disabled" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="Col_Domain" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="Col_Domains" xml:space="preserve">
+    <value>Domains</value>
+  </data>
+  <data name="Col_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Col_EntryGroup" xml:space="preserve">
+    <value>Entry group</value>
+  </data>
+  <data name="Col_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Col_Free" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Col_GlobalAdmins" xml:space="preserve">
+    <value>Global Administrators</value>
+  </data>
+  <data name="Col_Guests" xml:space="preserve">
+    <value>Guests</value>
+  </data>
+  <data name="Col_JobTitle" xml:space="preserve">
+    <value>Job title</value>
+  </data>
+  <data name="Col_LastActivity" xml:space="preserve">
+    <value>Last activity</value>
+  </data>
+  <data name="Col_Level" xml:space="preserve">
+    <value>Access level</value>
+  </data>
+  <data name="Col_LicTotal" xml:space="preserve">
+    <value>Licenses total</value>
+  </data>
+  <data name="Col_LicUsed" xml:space="preserve">
+    <value>Licenses assigned</value>
+  </data>
+  <data name="Col_License" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="Col_Licenses" xml:space="preserve">
+    <value>Licenses</value>
+  </data>
+  <data name="Col_Mail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Col_Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Col_Mfa" xml:space="preserve">
+    <value>MFA</value>
+  </data>
+  <data name="Col_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Col_NoMfa" xml:space="preserve">
+    <value>No MFA</value>
+  </data>
+  <data name="Col_Operator" xml:space="preserve">
+    <value>Operator</value>
+  </data>
+  <data name="Col_Org" xml:space="preserve">
+    <value>Organization</value>
+  </data>
+  <data name="Col_Paid" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="Col_Result" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="Col_Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Col_Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Col_SecurityDefaults" xml:space="preserve">
+    <value>Security defaults</value>
+  </data>
+  <data name="Col_SignIn" xml:space="preserve">
+    <value>Sign-in</value>
+  </data>
+  <data name="Col_SkuPart" xml:space="preserve">
+    <value>Product ID</value>
+  </data>
+  <data name="Col_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Col_Target" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="Col_Tenant" xml:space="preserve">
+    <value>Tenant</value>
+  </data>
+  <data name="Col_TenantId" xml:space="preserve">
+    <value>Tenant ID</value>
+  </data>
+  <data name="Col_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Col_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Col_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Col_Upn" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Col_UsageLocation" xml:space="preserve">
+    <value>Usage location</value>
+  </data>
+  <data name="Col_Used" xml:space="preserve">
+    <value>Assigned</value>
+  </data>
+  <data name="Col_Who" xml:space="preserve">
+    <value>Assigned to</value>
+  </data>
+  <data name="Common_AndMore" xml:space="preserve">
+    <value>and {0} more</value>
+  </data>
+  <data name="Common_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Common_NotSignedIn" xml:space="preserve">
+    <value>Not signed in</value>
+  </data>
+  <data name="Company_GroupDescription" xml:space="preserve">
+    <value>Guests from {0}: entry to site {1}</value>
+  </data>
+  <data name="Confirm_AddMembers" xml:space="preserve">
+    <value>Add members to {0} in {1}? Selected: {2}.</value>
+  </data>
+  <data name="Confirm_AddOwners" xml:space="preserve">
+    <value>Add owners to {0} in {1}? Selected: {2}.</value>
+  </data>
+  <data name="Confirm_AddToGroups" xml:space="preserve">
+    <value>Add {0} to the selected groups ({1})?</value>
+  </data>
+  <data name="Confirm_Block" xml:space="preserve">
+    <value>Block sign-in for {0}? They won't be able to sign in to Microsoft 365.</value>
+  </data>
+  <data name="Confirm_CreateEntryGroup" xml:space="preserve">
+    <value>Create entry group {0} for {1}?</value>
+  </data>
+  <data name="Confirm_CreateNoDelete" xml:space="preserve">
+    <value>Create permission level "{0}" on {1}?</value>
+  </data>
+  <data name="Confirm_CreateRegistration" xml:space="preserve">
+    <value>Create an app registration in your home tenant? This creates:</value>
+  </data>
+  <data name="Confirm_DeleteGroup" xml:space="preserve">
+    <value>Delete {0} ({1}) in {2}?</value>
+  </data>
+  <data name="Confirm_Licenses" xml:space="preserve">
+    <value>Change licenses for {0}?</value>
+  </data>
+  <data name="Confirm_NewGroup" xml:space="preserve">
+    <value>Create a group in {0}?</value>
+  </data>
+  <data name="Confirm_NewUser" xml:space="preserve">
+    <value>Create a user in {0}?</value>
+  </data>
+  <data name="Confirm_Offboard" xml:space="preserve">
+    <value>Do the following for {0}?</value>
+  </data>
+  <data name="Confirm_RemoveMember" xml:space="preserve">
+    <value>Remove member {0} from {1} in {2}?</value>
+  </data>
+  <data name="Confirm_RemoveOwner" xml:space="preserve">
+    <value>Remove owner {0} from {1} in {2}?</value>
+  </data>
+  <data name="Confirm_RemovePartner" xml:space="preserve">
+    <value>Remove {0} from the list?</value>
+  </data>
+  <data name="Confirm_RemoveTenant" xml:space="preserve">
+    <value>Remove {0} from the list?</value>
+  </data>
+  <data name="Confirm_ResetMfa" xml:space="preserve">
+    <value>Remove the authentication methods of {0}?</value>
+  </data>
+  <data name="Confirm_ResetMfaNote" xml:space="preserve">
+    <value>The user must register MFA methods again at next sign-in.</value>
+  </data>
+  <data name="Confirm_ResetPassword" xml:space="preserve">
+    <value>Reset the password for {0}? A temporary password is created that must be changed at next sign-in.</value>
+  </data>
+  <data name="Confirm_Revoke" xml:space="preserve">
+    <value>Revoke all sessions for {0}? They'll have to sign in again on every device.</value>
+  </data>
+  <data name="Confirm_SetupAdmin" xml:space="preserve">
+    <value>Set up access for {0} to {1}?</value>
+  </data>
+  <data name="Confirm_SignOut" xml:space="preserve">
+    <value>Sign out? Saved tokens will be removed.</value>
+  </data>
+  <data name="Confirm_Unblock" xml:space="preserve">
+    <value>Unblock sign-in for {0}?</value>
+  </data>
+  <data name="CrossAdmin_AssigningRole" xml:space="preserve">
+    <value>Assigning the Global Administrator role (attempt {0})…</value>
+  </data>
+  <data name="CrossAdmin_GuestExists" xml:space="preserve">
+    <value>Guest already exists (state: {0})</value>
+  </data>
+  <data name="CrossAdmin_GuestInvited" xml:space="preserve">
+    <value>Guest invited</value>
+  </data>
+  <data name="CrossAdmin_InviteFailed" xml:space="preserve">
+    <value>Couldn't invite the guest.</value>
+  </data>
+  <data name="CrossAdmin_Inviting" xml:space="preserve">
+    <value>Inviting guest…</value>
+  </data>
+  <data name="CrossAdmin_RoleAssigned" xml:space="preserve">
+    <value>Global Administrator role assigned</value>
+  </data>
+  <data name="CrossAdmin_RoleExists" xml:space="preserve">
+    <value>Global Administrator role already assigned</value>
+  </data>
+  <data name="CrossAdmin_SignInLocal" xml:space="preserve">
+    <value>Sign in as an admin of {0}…</value>
+  </data>
+  <data name="DeleteGroup_M365" xml:space="preserve">
+    <value>A deleted Microsoft 365 group can be restored within 30 days.</value>
+  </data>
+  <data name="DeleteGroup_Security" xml:space="preserve">
+    <value>A deleted security group can't be restored.</value>
+  </data>
+  <data name="Details_Groups" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="Details_Mfa" xml:space="preserve">
+    <value>MFA</value>
+  </data>
+  <data name="Details_MfaNo" xml:space="preserve">
+    <value>Not registered</value>
+  </data>
+  <data name="Details_MfaYes" xml:space="preserve">
+    <value>Registered</value>
+  </data>
+  <data name="Details_Roles" xml:space="preserve">
+    <value>Admin roles</value>
+  </data>
+  <data name="Dlg_ErrorTitle" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Done_AddToGroups" xml:space="preserve">
+    <value>{0} was added to {1} groups.</value>
+  </data>
+  <data name="Done_NewGroup" xml:space="preserve">
+    <value>{0} was created.</value>
+  </data>
+  <data name="Done_Offboard" xml:space="preserve">
+    <value>{0} was offboarded.</value>
+  </data>
+  <data name="Done_ResetMfa" xml:space="preserve">
+    <value>{0} methods removed.</value>
+  </data>
+  <data name="Done_ResetPassword" xml:space="preserve">
+    <value>The password for {0} was reset. Temporary password:</value>
+  </data>
+  <data name="Done_Revoke" xml:space="preserve">
+    <value>Sessions for {0} were revoked.</value>
+  </data>
+  <data name="Err_AccessDenied" xml:space="preserve">
+    <value>Access denied. Check that the account has the required role and that admin consent was granted.</value>
+  </data>
+  <data name="Err_Canceled" xml:space="preserve">
+    <value>The operation was canceled.</value>
+  </data>
+  <data name="Err_ClientIdFormat" xml:space="preserve">
+    <value>The application (client) ID must be a GUID.</value>
+  </data>
+  <data name="Err_Domain" xml:space="preserve">
+    <value>Enter a domain, for example contoso.com.</value>
+  </data>
+  <data name="Err_DomainEmpty" xml:space="preserve">
+    <value>No domain was entered.</value>
+  </data>
+  <data name="Err_DomainNotFound" xml:space="preserve">
+    <value>No tenant was found for {0}.</value>
+  </data>
+  <data name="Err_GraphCliNoSharePoint" xml:space="preserve">
+    <value>The Microsoft Graph Command Line Tools client can't get SharePoint tokens. Use your own app registration.</value>
+  </data>
+  <data name="Err_GroupExists" xml:space="preserve">
+    <value>Group {0} already exists.</value>
+  </data>
+  <data name="Err_NoHomeTenant" xml:space="preserve">
+    <value>The home tenant isn't known. Sign in from Settings.</value>
+  </data>
+  <data name="Err_NoLevelGroup" xml:space="preserve">
+    <value>Folder "{0}" has no group for "{1}".</value>
+  </data>
+  <data name="Err_NoSharePoint" xml:space="preserve">
+    <value>No SharePoint site is set up.</value>
+  </data>
+  <data name="Err_NoUsageLocation" xml:space="preserve">
+    <value>No usage location is set. Set it in Settings.</value>
+  </data>
+  <data name="Err_NotInTenant" xml:space="preserve">
+    <value>{0} wasn't found in the home tenant.</value>
+  </data>
+  <data name="Err_Prefix" xml:space="preserve">
+    <value>A prefix can contain letters A–Z, digits, hyphens and underscores, must start with a letter or digit, and can be up to 40 characters.</value>
+  </data>
+  <data name="Err_Required" xml:space="preserve">
+    <value>This field is required.</value>
+  </data>
+  <data name="Err_RoleMissing" xml:space="preserve">
+    <value>These permission levels weren't found on the site: {0}. Check the level mapping in Settings.</value>
+  </data>
+  <data name="Err_SearchShort" xml:space="preserve">
+    <value>Enter at least two characters.</value>
+  </data>
+  <data name="Err_SelfAction" xml:space="preserve">
+    <value>You can't do this to your own account.</value>
+  </data>
+  <data name="Err_SharePointNotSeeing" xml:space="preserve">
+    <value>SharePoint still can't see {0}. Try again later. If the {1} groups were already created, delete them before trying again.</value>
+  </data>
+  <data name="Err_SignIn" xml:space="preserve">
+    <value>Sign-in failed: {0}</value>
+  </data>
+  <data name="Err_SignInCanceled" xml:space="preserve">
+    <value>Sign-in was canceled.</value>
+  </data>
+  <data name="Err_SiteUrl" xml:space="preserve">
+    <value>The site URL must start with https://</value>
+  </data>
+  <data name="Err_UsageLocation" xml:space="preserve">
+    <value>Usage location must be a two-letter country code, for example US.</value>
+  </data>
+  <data name="Err_UserExists" xml:space="preserve">
+    <value>{0} already exists.</value>
+  </data>
+  <data name="Err_UserNotFound" xml:space="preserve">
+    <value>User not found.</value>
+  </data>
+  <data name="Export_Done" xml:space="preserve">
+    <value>{0} records exported to {1}</value>
+  </data>
+  <data name="Export_DoneFolder" xml:space="preserve">
+    <value>Files saved to {0}.</value>
+  </data>
+  <data name="Export_Empty" xml:space="preserve">
+    <value>There's nothing to export.</value>
+  </data>
+  <data name="Export_Info" xml:space="preserve">
+    <value>{0} users will be exported (current filters apply).</value>
+  </data>
+  <data name="Export_OneFile" xml:space="preserve">
+    <value>One CSV file</value>
+  </data>
+  <data name="Export_PerDomain" xml:space="preserve">
+    <value>One file per domain</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Filter_AllLoaded" xml:space="preserve">
+    <value>All loaded</value>
+  </data>
+  <data name="Filter_AnyPaid" xml:space="preserve">
+    <value>Any paid</value>
+  </data>
+  <data name="Filter_Department" xml:space="preserve">
+    <value>Department</value>
+  </data>
+  <data name="Filter_Domain" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="Filter_FreeOnly" xml:space="preserve">
+    <value>Free only</value>
+  </data>
+  <data name="Filter_GroupType" xml:space="preserve">
+    <value>Group type</value>
+  </data>
+  <data name="Filter_Guests" xml:space="preserve">
+    <value>Guests</value>
+  </data>
+  <data name="Filter_License" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="Filter_Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Filter_NoLicense" xml:space="preserve">
+    <value>Unlicensed</value>
+  </data>
+  <data name="Filter_NotSet" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="Filter_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Filter_SignIn" xml:space="preserve">
+    <value>Sign-in</value>
+  </data>
+  <data name="Filter_SignInAllowed" xml:space="preserve">
+    <value>Allowed</value>
+  </data>
+  <data name="Filter_SignInBlocked" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="Filter_Tenant" xml:space="preserve">
+    <value>Tenant</value>
+  </data>
+  <data name="Filter_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Folder_Closed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="Folder_Custom" xml:space="preserve">
+    <value>Unique permissions</value>
+  </data>
+  <data name="Folder_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Grant_Company" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="Grant_CompanyAuto" xml:space="preserve">
+    <value>Detect from domain</value>
+  </data>
+  <data name="Grant_ConfirmText" xml:space="preserve">
+    <value>Give {0} ({1}) the "{2}" access level?</value>
+  </data>
+  <data name="Grant_ConfirmTitle" xml:space="preserve">
+    <value>Access for {0}</value>
+  </data>
+  <data name="Grant_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Grant_EmployeeNotFound" xml:space="preserve">
+    <value>Employee {0} wasn't found in the home tenant.</value>
+  </data>
+  <data name="Grant_ErrEmail" xml:space="preserve">
+    <value>Enter an email address.</value>
+  </data>
+  <data name="Grant_GuestName" xml:space="preserve">
+    <value>Guest name (optional)</value>
+  </data>
+  <data name="Grant_Hint" xml:space="preserve">
+    <value>If the person isn't in the tenant, you can invite them as a guest. Guests from partner companies enter the site through their company's entry group.</value>
+  </data>
+  <data name="Grant_InviteText" xml:space="preserve">
+    <value>{0} wasn't found. Invite them as a guest?</value>
+  </data>
+  <data name="Grant_InviteTitle" xml:space="preserve">
+    <value>Invite guest</value>
+  </data>
+  <data name="Grant_InvitedNotFound" xml:space="preserve">
+    <value>The guest was invited but can't be found yet. Try again in a minute.</value>
+  </data>
+  <data name="Grant_Level" xml:space="preserve">
+    <value>Access level</value>
+  </data>
+  <data name="Grant_TitleMany" xml:space="preserve">
+    <value>Grant access to {0} folders</value>
+  </data>
+  <data name="Grant_TitleOne" xml:space="preserve">
+    <value>Grant access to "{0}"</value>
+  </data>
+  <data name="GroupKind_Distribution" xml:space="preserve">
+    <value>Distribution list</value>
+  </data>
+  <data name="GroupKind_MailSecurity" xml:space="preserve">
+    <value>Mail-enabled security</value>
+  </data>
+  <data name="GroupKind_Microsoft365" xml:space="preserve">
+    <value>Microsoft 365</value>
+  </data>
+  <data name="GroupKind_Security" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="GroupRO_Dynamic" xml:space="preserve">
+    <value>it's a dynamic group, so membership is set by a rule.</value>
+  </data>
+  <data name="GroupRO_Exchange" xml:space="preserve">
+    <value>it's mail-enabled and managed in Exchange.</value>
+  </data>
+  <data name="GroupRO_Role" xml:space="preserve">
+    <value>it can be assigned to roles and is managed by a Privileged Role Administrator.</value>
+  </data>
+  <data name="GroupRO_Synced" xml:space="preserve">
+    <value>it's synced from on-premises Active Directory.</value>
+  </data>
+  <data name="Group_AlreadyIn" xml:space="preserve">
+    <value>Already a member: {0}</value>
+  </data>
+  <data name="Group_Private" xml:space="preserve">
+    <value>Private</value>
+  </data>
+  <data name="Group_Public" xml:space="preserve">
+    <value>Public</value>
+  </data>
+  <data name="Group_RoleBoth" xml:space="preserve">
+    <value>Member and owner</value>
+  </data>
+  <data name="Group_RoleMember" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="Group_RoleOwner" xml:space="preserve">
+    <value>Owner</value>
+  </data>
+  <data name="Groups_AddFailed" xml:space="preserve">
+    <value>Couldn't add:</value>
+  </data>
+  <data name="Groups_AddHint" xml:space="preserve">
+    <value>Users in {0}</value>
+  </data>
+  <data name="Groups_AddMembersTitle" xml:space="preserve">
+    <value>Add members to {0}</value>
+  </data>
+  <data name="Groups_AddOwnersTitle" xml:space="preserve">
+    <value>Add owners to {0}</value>
+  </data>
+  <data name="Groups_Count" xml:space="preserve">
+    <value>{0} groups</value>
+  </data>
+  <data name="Groups_NoCandidates" xml:space="preserve">
+    <value>There are no groups this user can be added to.</value>
+  </data>
+  <data name="Groups_PeopleSummary" xml:space="preserve">
+    <value>Members: {0}, owners: {1}</value>
+  </data>
+  <data name="Groups_PickHint" xml:space="preserve">
+    <value>Groups in {0}</value>
+  </data>
+  <data name="Groups_PickTitle" xml:space="preserve">
+    <value>Add {0} to groups</value>
+  </data>
+  <data name="Groups_ReadOnly" xml:space="preserve">
+    <value>This group can't be changed here:</value>
+  </data>
+  <data name="Groups_Subtitle" xml:space="preserve">
+    <value>Groups across all connected tenants</value>
+  </data>
+  <data name="Legend_Closed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="Legend_Custom" xml:space="preserve">
+    <value>Unique permissions</value>
+  </data>
+  <data name="Legend_Inherits" xml:space="preserve">
+    <value>Inherits from a closed folder</value>
+  </data>
+  <data name="Legend_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Level_Contribute" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Level_NoDelete" xml:space="preserve">
+    <value>Edit without delete</value>
+  </data>
+  <data name="Level_NoDeleteDescription" xml:space="preserve">
+    <value>Can view, add and update list items and documents, but can't delete them.</value>
+  </data>
+  <data name="Level_Read" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="Level_RestrictedView" xml:space="preserve">
+    <value>Restricted view</value>
+  </data>
+  <data name="Licenses_Free" xml:space="preserve">
+    <value>{0} of {1} available</value>
+  </data>
+  <data name="Licenses_Hint" xml:space="preserve">
+    <value>Select the licenses this user should have. Tenant: {0}</value>
+  </data>
+  <data name="Licenses_NoSeats" xml:space="preserve">
+    <value>No licenses available: {0}</value>
+  </data>
+  <data name="Licenses_None" xml:space="preserve">
+    <value>This tenant has no licenses.</value>
+  </data>
+  <data name="Licenses_RemoveWarning" xml:space="preserve">
+    <value>Removing a license removes access to its services. Mailbox and OneDrive data is kept for 30 days and may then be deleted.</value>
+  </data>
+  <data name="Licenses_Title" xml:space="preserve">
+    <value>Licenses for {0}</value>
+  </data>
+  <data name="Log_Count" xml:space="preserve">
+    <value>Showing {0} of {1}</value>
+  </data>
+  <data name="Log_ErrorsOnly" xml:space="preserve">
+    <value>Errors only</value>
+  </data>
+  <data name="Log_Removed" xml:space="preserve">
+    <value>Methods removed: {0}</value>
+  </data>
+  <data name="Log_Subtitle" xml:space="preserve">
+    <value>Log folder: {0}</value>
+  </data>
+  <data name="Log_TempPassword" xml:space="preserve">
+    <value>Temporary password set</value>
+  </data>
+  <data name="Method_email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Method_fido2" xml:space="preserve">
+    <value>FIDO2 security key</value>
+  </data>
+  <data name="Method_microsoftAuthenticator" xml:space="preserve">
+    <value>Microsoft Authenticator</value>
+  </data>
+  <data name="Method_password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Method_phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Method_platformCredential" xml:space="preserve">
+    <value>Platform credential</value>
+  </data>
+  <data name="Method_softwareOath" xml:space="preserve">
+    <value>Software OATH token</value>
+  </data>
+  <data name="Method_temporaryAccessPass" xml:space="preserve">
+    <value>Temporary Access Pass</value>
+  </data>
+  <data name="Method_windowsHelloForBusiness" xml:space="preserve">
+    <value>Windows Hello for Business</value>
+  </data>
+  <data name="Mfa_NothingToRemove" xml:space="preserve">
+    <value>{0} has no MFA methods that can be removed.</value>
+  </data>
+  <data name="Mfa_PartlyFailed" xml:space="preserve">
+    <value>Some methods couldn't be removed:</value>
+  </data>
+  <data name="Nav_Access" xml:space="preserve">
+    <value>Folder access</value>
+  </data>
+  <data name="Nav_Admins" xml:space="preserve">
+    <value>Tenant admins</value>
+  </data>
+  <data name="Nav_Groups" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="Nav_Log" xml:space="preserve">
+    <value>Action log</value>
+  </data>
+  <data name="Nav_Report" xml:space="preserve">
+    <value>Report</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Nav_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="NewGroup_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="NewGroup_Duplicate" xml:space="preserve">
+    <value>The tenant already has a group named {0}.</value>
+  </data>
+  <data name="NewGroup_ErrName" xml:space="preserve">
+    <value>Enter a group name.</value>
+  </data>
+  <data name="NewGroup_ErrNickname" xml:space="preserve">
+    <value>The alias can contain only letters A–Z, digits, periods, hyphens and underscores.</value>
+  </data>
+  <data name="NewGroup_Hint" xml:space="preserve">
+    <value>The alias is used in the email address of a Microsoft 365 group.</value>
+  </data>
+  <data name="NewGroup_LineNick" xml:space="preserve">
+    <value>Alias: {0}</value>
+  </data>
+  <data name="NewGroup_LineType" xml:space="preserve">
+    <value>Type: {0}</value>
+  </data>
+  <data name="NewGroup_M365Note" xml:space="preserve">
+    <value>The group's mailbox, calendar and site appear in a few minutes.</value>
+  </data>
+  <data name="NewGroup_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NewGroup_Nickname" xml:space="preserve">
+    <value>Alias</value>
+  </data>
+  <data name="NewGroup_PickTenant" xml:space="preserve">
+    <value>Select the tenant to create the group in.</value>
+  </data>
+  <data name="NewGroup_Title" xml:space="preserve">
+    <value>Add a group to {0}</value>
+  </data>
+  <data name="NewGroup_Type" xml:space="preserve">
+    <value>Group type</value>
+  </data>
+  <data name="NewUser_Created" xml:space="preserve">
+    <value>User created</value>
+  </data>
+  <data name="NewUser_CreatedText" xml:space="preserve">
+    <value>{0} was created. Temporary password:</value>
+  </data>
+  <data name="NewUser_Department" xml:space="preserve">
+    <value>Department</value>
+  </data>
+  <data name="NewUser_Domain" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="NewUser_ErrLogin" xml:space="preserve">
+    <value>The username can contain only letters A–Z, digits, periods, hyphens and underscores.</value>
+  </data>
+  <data name="NewUser_ErrNoSeats" xml:space="preserve">
+    <value>No {0} licenses are available.</value>
+  </data>
+  <data name="NewUser_ErrRequired" xml:space="preserve">
+    <value>Enter a first name and a username.</value>
+  </data>
+  <data name="NewUser_First" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="NewUser_JobTitle" xml:space="preserve">
+    <value>Job title</value>
+  </data>
+  <data name="NewUser_Last" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="NewUser_License" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="NewUser_LicenseAssigned" xml:space="preserve">
+    <value>assigned</value>
+  </data>
+  <data name="NewUser_LicenseFailed" xml:space="preserve">
+    <value>not assigned: {0}</value>
+  </data>
+  <data name="NewUser_LicenseItem" xml:space="preserve">
+    <value>{0} ({1} available)</value>
+  </data>
+  <data name="NewUser_LineDept" xml:space="preserve">
+    <value>Department: {0}</value>
+  </data>
+  <data name="NewUser_LineLicense" xml:space="preserve">
+    <value>License: {0}</value>
+  </data>
+  <data name="NewUser_LineTitle" xml:space="preserve">
+    <value>Job title: {0}</value>
+  </data>
+  <data name="NewUser_Login" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="NewUser_NoLicense" xml:space="preserve">
+    <value>No license</value>
+  </data>
+  <data name="NewUser_PasswordNote" xml:space="preserve">
+    <value>A temporary password is created. The user changes it at first sign-in.</value>
+  </data>
+  <data name="NewUser_PickTenant" xml:space="preserve">
+    <value>Select the tenant to create the user in.</value>
+  </data>
+  <data name="NewUser_PickTenantTitle" xml:space="preserve">
+    <value>Select tenant</value>
+  </data>
+  <data name="NewUser_Title" xml:space="preserve">
+    <value>Add a user to {0}</value>
+  </data>
+  <data name="Obj_App" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="Obj_Device" xml:space="preserve">
+    <value>Device</value>
+  </data>
+  <data name="Obj_Group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Obj_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Off_Blocked" xml:space="preserve">
+    <value>Sign-in blocked</value>
+  </data>
+  <data name="Off_LicensesRemoved" xml:space="preserve">
+    <value>Licenses removed</value>
+  </data>
+  <data name="Off_Revoked" xml:space="preserve">
+    <value>Sessions revoked</value>
+  </data>
+  <data name="Offboard_Block" xml:space="preserve">
+    <value>Block sign-in</value>
+  </data>
+  <data name="Offboard_Info" xml:space="preserve">
+    <value>User: {0}
+Tenant: {1}
+Licenses: {2}</value>
+  </data>
+  <data name="Offboard_LicenseWarning" xml:space="preserve">
+    <value>After licenses are removed, mailbox and OneDrive data is kept for 30 days and may then be deleted.</value>
+  </data>
+  <data name="Offboard_NothingChosen" xml:space="preserve">
+    <value>Select at least one action.</value>
+  </data>
+  <data name="Offboard_RemoveLicenses" xml:space="preserve">
+    <value>Remove all licenses</value>
+  </data>
+  <data name="Offboard_Revoke" xml:space="preserve">
+    <value>Revoke all sessions</value>
+  </data>
+  <data name="Offboard_Title" xml:space="preserve">
+    <value>Offboard {0}</value>
+  </data>
+  <data name="Partners_Domains" xml:space="preserve">
+    <value>Email domains</value>
+  </data>
+  <data name="Partners_DomainsHint" xml:space="preserve">
+    <value>Separate with commas, for example contoso.com, fabrikam.com</value>
+  </data>
+  <data name="Partners_EntryGroup" xml:space="preserve">
+    <value>Entry group</value>
+  </data>
+  <data name="Partners_EntryGroupHint" xml:space="preserve">
+    <value>The security group that lets the company's guests into the site. A name like {0}-Company is recommended.</value>
+  </data>
+  <data name="Partners_EntryLine1" xml:space="preserve">
+    <value>Security group {0} in the home tenant</value>
+  </data>
+  <data name="Partners_EntryLine2" xml:space="preserve">
+    <value>Add the group to the Visitors of {0}</value>
+  </data>
+  <data name="Partners_GroupCreated" xml:space="preserve">
+    <value>{0} was created and added to the site Visitors.</value>
+  </data>
+  <data name="Partners_GroupExists" xml:space="preserve">
+    <value>{0} already exists.</value>
+  </data>
+  <data name="Partners_Name" xml:space="preserve">
+    <value>Company name</value>
+  </data>
+  <data name="Partners_NoTenant" xml:space="preserve">
+    <value>No tenant</value>
+  </data>
+  <data name="Partners_RemoveNote" xml:space="preserve">
+    <value>The entry group and site permissions aren't deleted.</value>
+  </data>
+  <data name="Partners_Tenant" xml:space="preserve">
+    <value>Company tenant</value>
+  </data>
+  <data name="Pick_NothingSelected" xml:space="preserve">
+    <value>Nothing is selected.</value>
+  </data>
+  <data name="Pick_Selected" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="Plan_AddCompany" xml:space="preserve">
+    <value>Add to company entry group {0}</value>
+  </data>
+  <data name="Plan_AddParentRead" xml:space="preserve">
+    <value>Add to {0} so the parent folder "{1}" is visible</value>
+  </data>
+  <data name="Plan_AddTo" xml:space="preserve">
+    <value>Add to {0}</value>
+  </data>
+  <data name="Plan_AddVisitor" xml:space="preserve">
+    <value>Add to site Visitors</value>
+  </data>
+  <data name="Plan_AlreadyIn" xml:space="preserve">
+    <value>Already in {0}</value>
+  </data>
+  <data name="Plan_RemoveFrom" xml:space="preserve">
+    <value>Remove from {0}</value>
+  </data>
+  <data name="Plan_RemoveOldLevel" xml:space="preserve">
+    <value>Remove from {0} (previous level)</value>
+  </data>
+  <data name="Plan_WarnNoCompany" xml:space="preserve">
+    <value>The guest's company isn't known, so without an entry group they can't open the site. Choose a company or add its domain in Settings.</value>
+  </data>
+  <data name="Report_ActivityHidden" xml:space="preserve">
+    <value>Hidden: user names are concealed in reports</value>
+  </data>
+  <data name="Report_ActivityNone" xml:space="preserve">
+    <value>No data</value>
+  </data>
+  <data name="Report_ActivityYes" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Report_ChooseTenants" xml:space="preserve">
+    <value>Select at least one tenant.</value>
+  </data>
+  <data name="Report_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Report_ExternalPartner" xml:space="preserve">
+    <value>External object ({0})</value>
+  </data>
+  <data name="Report_Footer" xml:space="preserve">
+    <value>Created by ITD TenantOps from Microsoft Graph data.</value>
+  </data>
+  <data name="Report_InactiveDays" xml:space="preserve">
+    <value>Inactive for more than (days):</value>
+  </data>
+  <data name="Report_Info" xml:space="preserve">
+    <value>Report created {0}. HTML version: {1}</value>
+  </data>
+  <data name="Report_KpiGuests" xml:space="preserve">
+    <value>Guests</value>
+  </data>
+  <data name="Report_KpiLicOff" xml:space="preserve">
+    <value>Blocked with license</value>
+  </data>
+  <data name="Report_KpiLicenses" xml:space="preserve">
+    <value>Licenses assigned</value>
+  </data>
+  <data name="Report_KpiMembers" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Report_KpiNoMfa" xml:space="preserve">
+    <value>No MFA</value>
+  </data>
+  <data name="Report_Licenses" xml:space="preserve">
+    <value>Licenses</value>
+  </data>
+  <data name="Report_MfaUnknown" xml:space="preserve">
+    <value>Couldn't check</value>
+  </data>
+  <data name="Report_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Report_None" xml:space="preserve">
+    <value>Nothing to show.</value>
+  </data>
+  <data name="Report_NoteGlobalAdmins" xml:space="preserve">
+    <value>Two to four Global Administrators are recommended, each with MFA.</value>
+  </data>
+  <data name="Report_NoteInactive" xml:space="preserve">
+    <value>Licensed users with no Exchange, OneDrive, SharePoint or Teams activity in more than {0} days.</value>
+  </data>
+  <data name="Report_NoteLicOff" xml:space="preserve">
+    <value>Blocked accounts that still have licenses. Remove the licenses to stop paying for them.</value>
+  </data>
+  <data name="Report_NoteNoMfa" xml:space="preserve">
+    <value>Active accounts with no MFA methods registered.</value>
+  </data>
+  <data name="Report_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Report_On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Report_ProgressActivity" xml:space="preserve">
+    <value>{0}: reading activity…</value>
+  </data>
+  <data name="Report_ProgressAdmins" xml:space="preserve">
+    <value>{0}: reading admin roles…</value>
+  </data>
+  <data name="Report_ProgressMfa" xml:space="preserve">
+    <value>{0}: checking MFA ({1} of {2})…</value>
+  </data>
+  <data name="Report_ProgressTenant" xml:space="preserve">
+    <value>{0}: reading users and licenses…</value>
+  </data>
+  <data name="Report_Running" xml:space="preserve">
+    <value>Running report…</value>
+  </data>
+  <data name="Report_SecAllRoles" xml:space="preserve">
+    <value>All admin roles</value>
+  </data>
+  <data name="Report_SecFreeSeats" xml:space="preserve">
+    <value>Unassigned licenses</value>
+  </data>
+  <data name="Report_SecGlobalAdmins" xml:space="preserve">
+    <value>Global Administrators</value>
+  </data>
+  <data name="Report_SecInactive" xml:space="preserve">
+    <value>Inactive users</value>
+  </data>
+  <data name="Report_SecLicOff" xml:space="preserve">
+    <value>Blocked with license</value>
+  </data>
+  <data name="Report_SecNeverActive" xml:space="preserve">
+    <value>Never active</value>
+  </data>
+  <data name="Report_SecNoMfa" xml:space="preserve">
+    <value>No MFA</value>
+  </data>
+  <data name="Report_SecPaid" xml:space="preserve">
+    <value>Paid licenses</value>
+  </data>
+  <data name="Report_SomeFailed" xml:space="preserve">
+    <value>Data for some tenants couldn't be read:</value>
+  </data>
+  <data name="Report_StatusOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Report_Subtitle" xml:space="preserve">
+    <value>Created {0}. Tenants: {1}</value>
+  </data>
+  <data name="Report_Subtitle_Page" xml:space="preserve">
+    <value>Security, licenses and activity in the selected tenants</value>
+  </data>
+  <data name="Report_Tenants" xml:space="preserve">
+    <value>Tenants</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Microsoft 365 tenant report</value>
+  </data>
+  <data name="Report_TypeUnknown" xml:space="preserve">
+    <value>App or group (unknown)</value>
+  </data>
+  <data name="Report_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Report_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Revoke_ConfirmText" xml:space="preserve">
+    <value>Remove folder access for {0} ({1})?</value>
+  </data>
+  <data name="Revoke_ConfirmTitle" xml:space="preserve">
+    <value>Remove access: {0}</value>
+  </data>
+  <data name="Revoke_EmailLabel" xml:space="preserve">
+    <value>Email of the user to remove from {0} folders</value>
+  </data>
+  <data name="Revoke_SubfoldersKept" xml:space="preserve">
+    <value>Access to closed subfolders is kept: {0}</value>
+  </data>
+  <data name="Settings_AlwaysReadText" xml:space="preserve">
+    <value>These users automatically get Read access to every folder the app closes.</value>
+  </data>
+  <data name="Settings_AlwaysReadTitle" xml:space="preserve">
+    <value>Always read</value>
+  </data>
+  <data name="Settings_ClientId" xml:space="preserve">
+    <value>Application (client) ID</value>
+  </data>
+  <data name="Settings_ClientIdHint" xml:space="preserve">
+    <value>The GUID of an app registration in Microsoft Entra ID. Create one with the button on the right or enter an existing one.</value>
+  </data>
+  <data name="Settings_ClientKind" xml:space="preserve">
+    <value>Sign-in app</value>
+  </data>
+  <data name="Settings_CompanyPrefix" xml:space="preserve">
+    <value>Company group prefix</value>
+  </data>
+  <data name="Settings_ConnectFirst" xml:space="preserve">
+    <value>Connect to the site first.</value>
+  </data>
+  <data name="Settings_Connecting" xml:space="preserve">
+    <value>Connecting to the site…</value>
+  </data>
+  <data name="Settings_ConsentHint" xml:space="preserve">
+    <value>Admin consent opens a page where a Global Administrator of the selected tenant grants the app's permissions for the whole organization.</value>
+  </data>
+  <data name="Settings_CreatingGroup" xml:space="preserve">
+    <value>Creating the entry group…</value>
+  </data>
+  <data name="Settings_CreatingLevel" xml:space="preserve">
+    <value>Creating the permission level…</value>
+  </data>
+  <data name="Settings_FolderPrefix" xml:space="preserve">
+    <value>Folder group prefix</value>
+  </data>
+  <data name="Settings_GraphCliWarning" xml:space="preserve">
+    <value>The Microsoft Graph Command Line Tools client can't get SharePoint tokens, so the Folder access page won't work. All other pages are available.</value>
+  </data>
+  <data name="Settings_InternalDomains" xml:space="preserve">
+    <value>Internal domains</value>
+  </data>
+  <data name="Settings_LevelExists" xml:space="preserve">
+    <value>Permission level "{0}" already exists on the site.</value>
+  </data>
+  <data name="Settings_Levels" xml:space="preserve">
+    <value>Permission levels</value>
+  </data>
+  <data name="Settings_Library" xml:space="preserve">
+    <value>Document library</value>
+  </data>
+  <data name="Settings_NotSignedIn" xml:space="preserve">
+    <value>Not signed in.</value>
+  </data>
+  <data name="Settings_OrgText" xml:space="preserve">
+    <value>Internal domains identify employees; people from other domains are invited as guests. The usage location is set on new users and is required to assign licenses. Reports and exports are saved to the output folder.</value>
+  </data>
+  <data name="Settings_OrgTitle" xml:space="preserve">
+    <value>Organization</value>
+  </data>
+  <data name="Settings_OutputFolder" xml:space="preserve">
+    <value>Folder for reports and exports</value>
+  </data>
+  <data name="Settings_PartnersText" xml:space="preserve">
+    <value>Guests from partner companies enter the site through their company's entry group. The company is matched by the guest's email domain.</value>
+  </data>
+  <data name="Settings_PartnersTitle" xml:space="preserve">
+    <value>Partner companies</value>
+  </data>
+  <data name="Settings_PrefixHint" xml:space="preserve">
+    <value>Letters A–Z, digits, hyphens and underscores. Folder groups are named prefix-key-level, for example SP-Site-Finance-Read.</value>
+  </data>
+  <data name="Settings_RegistrationText" xml:space="preserve">
+    <value>The app signs in to tenants through an app registration in Microsoft Entra ID. Create a multitenant app registration in your home tenant or enter an existing one, then sign in with the operator account.</value>
+  </data>
+  <data name="Settings_RegistrationTitle" xml:space="preserve">
+    <value>App registration and sign-in</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>Settings saved.</value>
+  </data>
+  <data name="Settings_SignedInAs" xml:space="preserve">
+    <value>Signed in as {0}</value>
+  </data>
+  <data name="Settings_SigningIn" xml:space="preserve">
+    <value>Signing in…</value>
+  </data>
+  <data name="Settings_SiteUrl" xml:space="preserve">
+    <value>SharePoint site URL</value>
+  </data>
+  <data name="Settings_SpText" xml:space="preserve">
+    <value>The site and document library whose folder access the app manages. Map each access level to a permission level on the site.</value>
+  </data>
+  <data name="Settings_SpTitle" xml:space="preserve">
+    <value>SharePoint</value>
+  </data>
+  <data name="Settings_Subtitle" xml:space="preserve">
+    <value>Configuration file: {0}</value>
+  </data>
+  <data name="Settings_TenantsText" xml:space="preserve">
+    <value>The tenants this app manages. Add a tenant by domain and its tenant ID is found automatically. Admin consent for the app is needed in each tenant.</value>
+  </data>
+  <data name="Settings_TenantsTitle" xml:space="preserve">
+    <value>Tenants</value>
+  </data>
+  <data name="Settings_UsageLocation" xml:space="preserve">
+    <value>Usage location for new users (country code)</value>
+  </data>
+  <data name="Shell_AccountMenu" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Shell_Tenants" xml:space="preserve">
+    <value>{0} tenants</value>
+  </data>
+  <data name="Site_NoCompany" xml:space="preserve">
+    <value>No: the user isn't in any company entry group</value>
+  </data>
+  <data name="Site_NoVisitors" xml:space="preserve">
+    <value>No: the user isn't in the site Visitors</value>
+  </data>
+  <data name="Site_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Site_YesVia" xml:space="preserve">
+    <value>Yes, through {0}</value>
+  </data>
+  <data name="Status_Adding" xml:space="preserve">
+    <value>Adding…</value>
+  </data>
+  <data name="Status_AddingToGroups" xml:space="preserve">
+    <value>Adding to groups…</value>
+  </data>
+  <data name="Status_Applying" xml:space="preserve">
+    <value>Applying changes…</value>
+  </data>
+  <data name="Status_Closing" xml:space="preserve">
+    <value>Closing folders…</value>
+  </data>
+  <data name="Status_Creating" xml:space="preserve">
+    <value>Creating {0}…</value>
+  </data>
+  <data name="Status_CreatingGroup" xml:space="preserve">
+    <value>Creating group…</value>
+  </data>
+  <data name="Status_DeletingGroup" xml:space="preserve">
+    <value>Deleting group…</value>
+  </data>
+  <data name="Status_Finding" xml:space="preserve">
+    <value>Looking up {0}…</value>
+  </data>
+  <data name="Status_Inviting" xml:space="preserve">
+    <value>Inviting {0}…</value>
+  </data>
+  <data name="Status_Licenses" xml:space="preserve">
+    <value>Updating licenses…</value>
+  </data>
+  <data name="Status_Loading" xml:space="preserve">
+    <value>Loading {0}…</value>
+  </data>
+  <data name="Status_LoadingAll" xml:space="preserve">
+    <value>Loading tenants…</value>
+  </data>
+  <data name="Status_Offboarding" xml:space="preserve">
+    <value>Offboarding…</value>
+  </data>
+  <data name="Status_Planning" xml:space="preserve">
+    <value>Preparing changes…</value>
+  </data>
+  <data name="Status_ReadingGroups" xml:space="preserve">
+    <value>Reading groups…</value>
+  </data>
+  <data name="Status_ReadingMethods" xml:space="preserve">
+    <value>Reading authentication methods…</value>
+  </data>
+  <data name="Status_Removing" xml:space="preserve">
+    <value>Removing…</value>
+  </data>
+  <data name="Status_ResettingMfa" xml:space="preserve">
+    <value>Resetting MFA…</value>
+  </data>
+  <data name="Status_ResettingPassword" xml:space="preserve">
+    <value>Resetting password…</value>
+  </data>
+  <data name="Status_Revoking" xml:space="preserve">
+    <value>Revoking sessions…</value>
+  </data>
+  <data name="Status_Searching" xml:space="preserve">
+    <value>Searching…</value>
+  </data>
+  <data name="Tenants_AlreadyAdded" xml:space="preserve">
+    <value>{0} belongs to {1}, which is already added.</value>
+  </data>
+  <data name="Tenants_ConsentWait" xml:space="preserve">
+    <value>An admin consent page for {0} opened in your browser. Close this dialog after a Global Administrator of {0} has accepted.</value>
+  </data>
+  <data name="Tenants_Domain" xml:space="preserve">
+    <value>Tenant domain</value>
+  </data>
+  <data name="Tenants_DomainHint" xml:space="preserve">
+    <value>For example contoso.com or contoso.onmicrosoft.com</value>
+  </data>
+  <data name="Tenants_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Tenants_Name" xml:space="preserve">
+    <value>Display name</value>
+  </data>
+  <data name="Tenants_RefreshingTokens" xml:space="preserve">
+    <value>Getting new tokens for {0}…</value>
+  </data>
+  <data name="Tenants_RemoveNote" xml:space="preserve">
+    <value>The tenant is removed only from this app's list. Nothing changes in the tenant.</value>
+  </data>
+  <data name="Tenants_Resolved" xml:space="preserve">
+    <value>Domain {0}, tenant ID {1}</value>
+  </data>
+  <data name="Tenants_Resolving" xml:space="preserve">
+    <value>Finding the tenant for {0}…</value>
+  </data>
+  <data name="Tenants_TestOk" xml:space="preserve">
+    <value>The connection to {0} works. Organization: {1}</value>
+  </data>
+  <data name="Tenants_Testing" xml:space="preserve">
+    <value>Testing the connection to {0}…</value>
+  </data>
+  <data name="Tenants_TokensRefreshed" xml:space="preserve">
+    <value>Tokens for {0} were refreshed with the consented permissions.</value>
+  </data>
+  <data name="UserAccess_None" xml:space="preserve">
+    <value>No access to closed folders.</value>
+  </data>
+  <data name="UserAccess_Note" xml:space="preserve">
+    <value>Only closed folders with access granted through groups are shown.</value>
+  </data>
+  <data name="UserAccess_Text" xml:space="preserve">
+    <value>{0} ({1})
+Site access: {2}</value>
+  </data>
+  <data name="User_Guest" xml:space="preserve">
+    <value>Guest</value>
+  </data>
+  <data name="User_Member" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="User_SignInAllowed" xml:space="preserve">
+    <value>Allowed</value>
+  </data>
+  <data name="User_SignInBlocked" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="User_ThisIsYou" xml:space="preserve">
+    <value>This is you</value>
+  </data>
+  <data name="Users_Count" xml:space="preserve">
+    <value>Showing {0} of {1}</value>
+  </data>
+  <data name="Users_EmptyText" xml:space="preserve">
+    <value>Load data from all tenants or pick a tenant in the filter.</value>
+  </data>
+  <data name="Users_EmptyTitle" xml:space="preserve">
+    <value>No data loaded</value>
+  </data>
+  <data name="Users_NoTenants" xml:space="preserve">
+    <value>Add tenants in Settings first.</value>
+  </data>
+  <data name="Users_NotLoaded" xml:space="preserve">
+    <value>Some tenants couldn't be loaded:</value>
+  </data>
+  <data name="Users_Subtitle" xml:space="preserve">
+    <value>Users across all connected tenants</value>
+  </data>
+  <data name="Users_Title" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Wizard_NeedClientId" xml:space="preserve">
+    <value>Enter the application (client) ID.</value>
+  </data>
+  <data name="Wizard_NeedSignIn" xml:space="preserve">
+    <value>Sign in to continue.</value>
+  </data>
+  <data name="Wizard_NeedTenant" xml:space="preserve">
+    <value>Add at least one tenant.</value>
+  </data>
+  <data name="Wizard_Optional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="Wizard_Step1" xml:space="preserve">
+    <value>App registration</value>
+  </data>
+  <data name="Wizard_Step1Text" xml:space="preserve">
+    <value>Choose the app registration used for sign-in, then sign in with the operator account. If you don't have one yet, create it in your home tenant; this needs a Global Administrator.</value>
+  </data>
+  <data name="Wizard_Step2" xml:space="preserve">
+    <value>Tenants</value>
+  </data>
+  <data name="Wizard_Step2Text" xml:space="preserve">
+    <value>Add the Microsoft 365 tenants you want to manage. Your home tenant is added automatically when you sign in. Grant admin consent for the app in each partner tenant.</value>
+  </data>
+  <data name="Wizard_Step3" xml:space="preserve">
+    <value>Organization</value>
+  </data>
+  <data name="Wizard_Step3Text" xml:space="preserve">
+    <value>Enter your internal domains, the usage location for new users and the folder for reports. You can change these later in Settings.</value>
+  </data>
+  <data name="Wizard_Step4" xml:space="preserve">
+    <value>SharePoint</value>
+  </data>
+  <data name="Wizard_Step4Text" xml:space="preserve">
+    <value>Connect the SharePoint site and document library whose folder access the app manages, and map access levels to the site's permission levels. Skip this step if you don't need folder access.</value>
+  </data>
+  <data name="Wizard_Step5" xml:space="preserve">
+    <value>Partner companies</value>
+  </data>
+  <data name="Wizard_Step5Text" xml:space="preserve">
+    <value>Add the companies whose guests get folder access and create their site entry groups. You can also choose users who always get Read access.</value>
+  </data>
+  <data name="Wizard_Subtitle" xml:space="preserve">
+    <value>Set up the app in a few steps. You can skip optional steps and finish them later in Settings.</value>
+  </data>
+  <data name="Wizard_Title" xml:space="preserve">
+    <value>Setup</value>
+  </data>
+</root>

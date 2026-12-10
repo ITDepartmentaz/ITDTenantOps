@@ -1,0 +1,54 @@
+<UserControl x:Class="ITD.TenantOps.Views.LogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:ITD.TenantOps.Infrastructure"
+             xmlns:vm="clr-namespace:ITD.TenantOps.ViewModels"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:LogViewModel}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <WrapPanel Grid.Row="0" Margin="20,4,20,0">
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE896;" Content="{l:T Cmd_Export}" Command="{Binding ExportCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE838;" Content="{l:T Cmd_OpenFolder}" Command="{Binding OpenFolderCommand}" />
+        </WrapPanel>
+        <WrapPanel Grid.Row="1" Margin="24,8,24,8">
+            <StackPanel>
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T Filter_Search}" />
+                <TextBox Width="320" Height="32" Margin="0,0,16,4" VerticalContentAlignment="Center"
+                         Text="{Binding Query, UpdateSourceTrigger=PropertyChanged, Delay=200}" />
+            </StackPanel>
+            <CheckBox VerticalAlignment="Bottom" Margin="0,0,16,8" Content="{l:T Log_ErrorsOnly}" IsChecked="{Binding ErrorsOnly}" />
+            <TextBlock VerticalAlignment="Bottom" Margin="0,0,0,10" Style="{StaticResource Hint}" Text="{Binding CountText}" />
+        </WrapPanel>
+        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="24,4,24,16">
+            <DataGrid Style="{StaticResource AdminGrid}" Margin="8" ItemsSource="{Binding Rows}" RowHeight="36">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{l:T Col_Time}" Binding="{Binding Time, StringFormat=dd.MM.yyyy HH:mm:ss}" Width="Auto" />
+                    <DataGridTextColumn Header="{l:T Col_Operator}" Binding="{Binding Operator}" Width="*" />
+                    <DataGridTextColumn Header="{l:T Col_Tenant}" Binding="{Binding Tenant}" Width="*" />
+                    <DataGridTextColumn Header="{l:T Col_Action}" Binding="{Binding Action}" Width="Auto" />
+                    <DataGridTextColumn Header="{l:T Col_Target}" Binding="{Binding Target}" Width="2*" />
+                    <DataGridTextColumn Header="{l:T Col_Detail}" Binding="{Binding Detail}" Width="2*" />
+                    <DataGridTemplateColumn Header="{l:T Col_Result}" Width="2*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock x:Name="R" Text="{Binding Result}" VerticalAlignment="Center" ToolTip="{Binding Error}" TextTrimming="CharacterEllipsis" />
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Result}" Value="error">
+                                        <Setter TargetName="R" Property="Foreground" Value="{StaticResource Danger}" />
+                                        <Setter TargetName="R" Property="Text" Value="{Binding Error}" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

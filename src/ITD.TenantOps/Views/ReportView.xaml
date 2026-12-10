@@ -1,0 +1,141 @@
+<UserControl x:Class="ITD.TenantOps.Views.ReportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:ITD.TenantOps.Infrastructure"
+             xmlns:vm="clr-namespace:ITD.TenantOps.ViewModels"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:ReportViewModel}">
+    <UserControl.Resources>
+        <Style x:Key="Kpi" TargetType="Border" BasedOn="{StaticResource Card}">
+            <Setter Property="Width" Value="180" />
+            <Setter Property="Padding" Value="16,12" />
+            <Setter Property="Margin" Value="0,0,12,12" />
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <WrapPanel Grid.Row="0" Margin="20,4,20,0">
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE768;" Content="{l:T Cmd_RunReport}" Command="{Binding RunReportCommand}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE8A7;" Content="{l:T Cmd_OpenHtml}" Command="{Binding OpenHtmlCommand}" IsEnabled="{Binding HasReport}" />
+            <Button Style="{StaticResource CommandButton}" Tag="&#xE838;" Content="{l:T Cmd_OpenFolder}" Command="{Binding OpenFolderCommand}" />
+        </WrapPanel>
+
+        <StackPanel Grid.Row="1" Margin="24,8,24,8">
+            <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T Report_Tenants}" />
+            <ItemsControl ItemsSource="{Binding Tenants}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked}" Margin="0,0,16,4" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <TextBlock Style="{StaticResource Hint}" VerticalAlignment="Center" Text="{l:T Report_InactiveDays}" />
+                <TextBox Width="60" Height="32" Margin="8,0,0,0" VerticalContentAlignment="Center" Text="{Binding InactiveDays}" />
+            </StackPanel>
+            <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0" Text="{Binding Status}" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+            <ProgressBar IsIndeterminate="True" Height="2" Margin="0,4,0,0" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+        </StackPanel>
+
+        <WrapPanel Grid.Row="2" Margin="24,0,24,0" Visibility="{Binding HasReport, Converter={StaticResource BoolToVis}}">
+            <Border Style="{StaticResource Kpi}">
+                <StackPanel><TextBlock Style="{StaticResource Hint}" Text="{l:T Report_KpiMembers}" /><TextBlock FontSize="24" FontWeight="SemiBold" Text="{Binding KpiMembers}" /></StackPanel>
+            </Border>
+            <Border Style="{StaticResource Kpi}">
+                <StackPanel><TextBlock Style="{StaticResource Hint}" Text="{l:T Report_KpiGuests}" /><TextBlock FontSize="24" FontWeight="SemiBold" Text="{Binding KpiGuests}" /></StackPanel>
+            </Border>
+            <Border Style="{StaticResource Kpi}">
+                <StackPanel><TextBlock Style="{StaticResource Hint}" Text="{l:T Report_KpiNoMfa}" /><TextBlock FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource Danger}" Text="{Binding KpiNoMfa}" /></StackPanel>
+            </Border>
+            <Border Style="{StaticResource Kpi}">
+                <StackPanel><TextBlock Style="{StaticResource Hint}" Text="{l:T Report_KpiLicenses}" /><TextBlock FontSize="24" FontWeight="SemiBold" Text="{Binding KpiLicenses}" /></StackPanel>
+            </Border>
+            <Border Style="{StaticResource Kpi}">
+                <StackPanel><TextBlock Style="{StaticResource Hint}" Text="{l:T Report_KpiLicOff}" /><TextBlock FontSize="24" FontWeight="SemiBold" Text="{Binding KpiLicOff}" /></StackPanel>
+            </Border>
+        </WrapPanel>
+
+        <Border Grid.Row="3" Style="{StaticResource Card}" Margin="24,0,24,16" Visibility="{Binding HasReport, Converter={StaticResource BoolToVis}}">
+            <DockPanel Margin="8">
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Margin="8,4,8,8" Text="{Binding ReportInfo}" />
+                <TabControl BorderThickness="0">
+                    <TabItem Header="{l:T Report_Tenants}">
+                        <DataGrid Style="{StaticResource AdminGrid}" ItemsSource="{Binding Summary}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{l:T Col_Tenant}" Binding="{Binding Tenant}" />
+                                <DataGridTextColumn Header="{l:T Col_Org}" Binding="{Binding Org}" />
+                                <DataGridTextColumn Header="{l:T Col_Members}" Binding="{Binding Members}" />
+                                <DataGridTextColumn Header="{l:T Col_Guests}" Binding="{Binding Guests}" />
+                                <DataGridTextColumn Header="{l:T Col_Disabled}" Binding="{Binding Disabled}" />
+                                <DataGridTextColumn Header="{l:T Col_NoMfa}" Binding="{Binding NoMfa}" />
+                                <DataGridTextColumn Header="{l:T Col_GlobalAdmins}" Binding="{Binding GlobalAdmins}" />
+                                <DataGridTextColumn Header="{l:T Col_LicUsed}" Binding="{Binding LicUsed}" />
+                                <DataGridTextColumn Header="{l:T Col_LicTotal}" Binding="{Binding LicTotal}" />
+                                <DataGridTextColumn Header="{l:T Col_SecurityDefaults}" Binding="{Binding SecurityDefaultsText}" />
+                                <DataGridTextColumn Header="{l:T Col_Activity}" Binding="{Binding Activity}" />
+                                <DataGridTextColumn Header="{l:T Col_Status}" Binding="{Binding StatusText}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+                    <TabItem Header="{l:T Report_SecNoMfa}">
+                        <DataGrid Style="{StaticResource AdminGrid}" ItemsSource="{Binding NoMfa}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{l:T Col_Tenant}" Binding="{Binding Tenant}" />
+                                <DataGridTextColumn Header="{l:T Col_Name}" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="{l:T Col_Upn}" Binding="{Binding Upn}" Width="*" />
+                                <DataGridTextColumn Header="{l:T Col_Licenses}" Binding="{Binding Licenses}" Width="*" />
+                                <DataGridTextColumn Header="{l:T Col_LastActivity}" Binding="{Binding LastActivity, StringFormat=dd.MM.yyyy}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+                    <TabItem Header="{l:T Report_SecAllRoles}">
+                        <DataGrid Style="{StaticResource AdminGrid}" ItemsSource="{Binding Admins}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{l:T Col_Tenant}" Binding="{Binding Tenant}" />
+                                <DataGridTextColumn Header="{l:T Col_Role}" Binding="{Binding Role}" Width="*" />
+                                <DataGridTextColumn Header="{l:T Col_Who}" Binding="{Binding Who}" Width="2*" />
+                                <DataGridTextColumn Header="{l:T Col_Type}" Binding="{Binding Type}" Width="Auto" MinWidth="104" />
+                                <DataGridTextColumn Header="{l:T Col_Mfa}" Binding="{Binding Mfa}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+                    <TabItem Header="{l:T Report_Licenses}">
+                        <DataGrid Style="{StaticResource AdminGrid}" ItemsSource="{Binding Licenses}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{l:T Col_Tenant}" Binding="{Binding Tenant}" />
+                                <DataGridTextColumn Header="{l:T Col_License}" Binding="{Binding License}" Width="*" />
+                                <DataGridCheckBoxColumn Header="{l:T Col_Paid}" Binding="{Binding Paid, Mode=OneWay}" />
+                                <DataGridTextColumn Header="{l:T Col_Total}" Binding="{Binding Total}" />
+                                <DataGridTextColumn Header="{l:T Col_Used}" Binding="{Binding Used}" />
+                                <DataGridTextColumn Header="{l:T Col_Free}" Binding="{Binding Free}" />
+                                <DataGridTextColumn Header="{l:T Col_Status}" Binding="{Binding Status}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+                    <TabItem Header="{l:T Report_SecLicOff}">
+                        <DataGrid Style="{StaticResource AdminGrid}" ItemsSource="{Binding LicensedDisabled}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{l:T Col_Tenant}" Binding="{Binding Tenant}" />
+                                <DataGridTextColumn Header="{l:T Col_Name}" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="{l:T Col_Upn}" Binding="{Binding Upn}" Width="*" />
+                                <DataGridTextColumn Header="{l:T Col_Licenses}" Binding="{Binding Licenses}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+                </TabControl>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

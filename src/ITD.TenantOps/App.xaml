@@ -1,0 +1,21 @@
+﻿<Application x:Class="ITD.TenantOps.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ITD.TenantOps.Infrastructure"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Light.xaml" />
+                <ResourceDictionary Source="Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <l:BoolToVisibility x:Key="BoolToVis" />
+            <l:BoolToVisibility x:Key="BoolToVisInv" Invert="True" />
+            <l:InverseBool x:Key="InverseBool" />
+            <l:InitialsConverter x:Key="Initials" />
+            <l:NameToBrush x:Key="NameBrush" />
+            <l:HexToBrush x:Key="HexBrush" />
+            <l:JoinList x:Key="JoinList" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

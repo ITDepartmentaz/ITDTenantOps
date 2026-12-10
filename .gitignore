@@ -1,0 +1,30 @@
+# build output
+bin/
+obj/
+publish/
+artifacts/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+TestResults/
+
+# app data that must never be committed (real tenant data)
+/logs/
+/reports/
+/Reports/
+*.log
+*.jsonl
+config.json
+*.config.json
+msal*.cache
+*.csv
+*.html
+*.htm
+!docs/**/*.html
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
